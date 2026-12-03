@@ -1,0 +1,24 @@
+
+name: My First CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get code from GitHub
+        uses: actions/checkout@v4
+
+      - name: Welcome
+        run: echo "My first GitHub Actions pipeline"
+
+      - name: Check application
+        run: ls -la
+
+      - name: Test application
+        run: echo "Pipeline is working successfully"
